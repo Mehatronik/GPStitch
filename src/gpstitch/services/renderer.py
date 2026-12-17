@@ -87,7 +87,7 @@ def _find_available_font(font: str | None = None, font_index: int = 0) -> tuple[
     when it still loads; otherwise (not chosen, or uninstalled since) the first available
     font from ``_FONTS_TO_TRY``, face 0.
     """
-    from pathlib import Path
+    from pathlib import Path, PurePosixPath, PureWindowsPath
 
     if font:
         try:
@@ -98,8 +98,14 @@ def _find_available_font(font: str | None = None, font_index: int = 0) -> tuple[
 
     for candidate in _FONTS_TO_TRY:
         path = Path(candidate)
-        if path.is_absolute() and path.exists():
-            return str(path), 0
+        if PurePosixPath(candidate).is_absolute() or PureWindowsPath(candidate).is_absolute():
+            if path.is_file():
+                try:
+                    ImageFont.truetype(font=str(path), size=12)
+                    return str(path), 0
+                except OSError:
+                    pass
+            continue
         # For non-absolute paths, try to find via font loader
         try:
             from gopro_overlay.font import load_font
@@ -2068,21 +2074,22 @@ def generate_cli_command(
         # Mode 2: Video + GPX/FIT merge
         # Note: --video-time-start only works with --use-gpx-only in gopro-dashboard.
         # When time alignment is requested, use --use-gpx-only mode instead of --gpx-merge.
-        if cli_time_alignment:
+        video_has_no_gopro_metadata = getattr(primary.video_metadata, "has_gps", None) is False
+        if cli_time_alignment or (video_time_alignment == "gpx-timestamps" and video_has_no_gopro_metadata):
             # For SRT: choose --video-time-start or --video-time-end based on detected mtime role.
             # Different DJI models set mtime at recording start or end.
-            if secondary.file_type == "srt" and srt_mtime_role == "end":
-                time_arg = f"--video-time-end {shlex.quote(cli_time_alignment)}"
-            else:
-                time_arg = f"--video-time-start {shlex.quote(cli_time_alignment)}"
             cmd_parts = [
                 "gpstitch-dashboard",
                 shlex.quote(primary_path),
                 shlex.quote(output_file),
                 "--use-gpx-only",
                 f"--gpx {shlex.quote(secondary_path)}",
-                time_arg,
             ]
+            if cli_time_alignment:
+                if secondary.file_type == "srt" and srt_mtime_role == "end":
+                    cmd_parts.append(f"--video-time-end {shlex.quote(cli_time_alignment)}")
+                else:
+                    cmd_parts.append(f"--video-time-start {shlex.quote(cli_time_alignment)}")
         else:
             cmd_parts = [
                 "gpstitch-dashboard",

@@ -41,16 +41,17 @@ alignment and position. Hours can exceed 24. Missing timestamps display
 
 ## Viofo templates
 
-`src/gpstitch/templates` contains the original XML layouts and their canvas
-metadata (2560 × 1440):
+`src/gpstitch/templates` contains the original XML layouts and their canvas metadata:
 
 - `Viofo_Template`: journey map, moving map and date/time.
 - `Viofo_Grad_Alt_Template`: altitude, gradient and trip distance.
+- `Viofo_TripTime_Only_Template`: elapsed trip time, at 2556 × 1370.
 
 On first startup, bundled templates are copied into the configured templates
 directory (normally `~/.gpstitch/templates`). Existing files are never replaced;
 hidden per-template markers prevent deleted examples from reappearing. To import
-an example again manually, use its packaged XML and set the canvas to 2560 × 1440.
+an example again manually, use its packaged XML and the canvas dimensions in its
+JSON metadata (2560 × 1440 for the first two templates).
 
 The layouts are preserved as saved; Time Elapsed can be added in the editor.
 Route matching and elevation-lookup scripts used to prepare a particular trip

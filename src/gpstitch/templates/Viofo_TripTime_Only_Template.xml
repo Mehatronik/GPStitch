@@ -1,0 +1,4 @@
+<layout>
+  <component type="elapsed_time" x="1890" y="1310" size="40" rgb="255,255,255" outline="0,0,0" outline_width="2" align="left" />
+  <component type="text" x="1890" y="1290" size="20" rgb="255,255,255" outline="0,0,0" outline_width="2" align="left" direction="ltr">TRIP TIME</component>
+</layout>
