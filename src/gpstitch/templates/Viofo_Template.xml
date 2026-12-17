@@ -1,0 +1,5 @@
+<layout>
+  <component type="journey_map" name="journey_map" x="2110" y="950" size="400" corner_radius="50" />
+  <component type="datetime" x="1000" y="1310" format="%Y-%m-%d %H:%M:%S" truncate="0" size="40" rgb="255,255,255" outline="0,0,0" outline_width="2" align="left" />
+  <component type="moving_map" x="50" y="950" size="400" zoom="16" corner_radius="50" opacity="0.7" rotate="true" />
+</layout>

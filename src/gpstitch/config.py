@@ -3,6 +3,7 @@
 import tempfile
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -27,6 +28,10 @@ class Settings(BaseSettings):
     # Runtime patching for gopro_overlay library
     # Set GPSTITCH_ENABLE_GOPRO_PATCHES=false to disable patches
     enable_gopro_patches: bool = True
+
+    # GPX gradient averaging distance; matches the customized Viofo installation.
+    # Override with GPSTITCH_GPX_GRADIENT_WINDOW_METRES, e.g. 50 or 100.
+    gpx_gradient_window_metres: float = Field(default=150.0, gt=0, allow_inf_nan=False)
 
     # Use wrapper script for gopro-dashboard.py (enables patches in subprocess)
     # Set GPSTITCH_USE_WRAPPER_SCRIPT=false to use original script

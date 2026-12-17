@@ -1,5 +1,7 @@
 # GPStitch
 
+This checkout includes [Viofo templates, GPX gradient calculation and a Time Elapsed widget](docs/viofo-customizations.md).
+
 [![PyPI](https://img.shields.io/pypi/v/gpstitch)](https://pypi.org/project/gpstitch/)
 [![Downloads](https://img.shields.io/pypi/dm/gpstitch)](https://pypi.org/project/gpstitch/)
 [![GitHub release](https://img.shields.io/github/v/release/Romancha/GPStitch)](https://github.com/Romancha/GPStitch/releases)

@@ -1,0 +1,11 @@
+<layout>
+  <component type="metric" x="480" y="1220" metric="alt" units="metres" dp="0" size="40" rgb="255,255,255" outline="0,0,0" outline_width="2" align="left" />
+  <component type="metric" x="480" y="1310" metric="gradient" units="none" dp="1" size="40" rgb="255,255,255" outline="0,0,0" outline_width="2" align="left" />
+  <component type="metric" x="1890" y="1220" metric="odo" units="distance" dp="1" size="40" rgb="255,255,255" outline="0,0,0" outline_width="2" align="left" />
+  <component type="metric_unit" x="600" y="1230" metric="alt" units="metres" size="30" rgb="255,255,255" outline="0,0,0" outline_width="2" align="left">{:~C}</component>
+  <component type="metric_unit" x="2010" y="1230" metric="dist" units="distance" size="30" rgb="255,255,255" outline="0,0,0" outline_width="2" align="left">{:~C}</component>
+  <component type="text" x="480" y="1200" size="20" rgb="255,255,255" outline="0,0,0" outline_width="2" align="left" direction="ltr">ALTITUDE</component>
+  <component type="text" x="480" y="1290" size="20" rgb="255,255,255" outline="0,0,0" outline_width="2" align="left" direction="ltr">GRADIENT</component>
+  <component type="text" x="1890" y="1200" size="20" rgb="255,255,255" outline="0,0,0" outline_width="2" align="left" direction="ltr">TRIP DIST</component>
+  <component type="text" x="590" y="1320" size="30" rgb="255,255,255" outline="0,0,0" outline_width="2" align="left" direction="ltr">%</component>
+</layout>

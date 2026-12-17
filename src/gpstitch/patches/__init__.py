@@ -37,15 +37,19 @@ def apply_patches() -> None:
         logger.debug("Patches already applied, skipping")
         return
 
+    from gpstitch.patches.elapsed_time_patches import patch_elapsed_time_widget
     from gpstitch.patches.encoding_patches import patch_text_encoding
     from gpstitch.patches.ffmpeg_gopro_patches import patch_ffmpeg_gopro
     from gpstitch.patches.ffmpeg_overlay_patches import patch_ffmpeg_overlay
+    from gpstitch.patches.gradient_patches import patch_gpx_gradients
     from gpstitch.patches.metric_patches import patch_metric_accessor
 
     patch_text_encoding()
     patch_ffmpeg_gopro()
     patch_ffmpeg_overlay()
     patch_metric_accessor()
+    patch_gpx_gradients()
+    patch_elapsed_time_widget()
 
     _patches_applied = True
     logger.info("gopro_overlay runtime patches applied successfully")

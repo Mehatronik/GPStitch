@@ -3,6 +3,7 @@
 import json
 import re
 from datetime import datetime
+from importlib.resources import files
 from pathlib import Path
 
 from gpstitch.config import settings
@@ -49,6 +50,32 @@ class TemplateService:
     def __init__(self, templates_dir: Path | None = None):
         self.templates_dir = templates_dir or settings.templates_dir
         self.templates_dir.mkdir(parents=True, exist_ok=True)
+
+    def install_bundled_templates(self) -> None:
+        """Copy packaged examples once, preserving user edits and deletions.
+
+        A per-template marker prevents a deliberately deleted example from
+        reappearing on the next startup. Existing user files are never replaced.
+        """
+        bundled = files("gpstitch").joinpath("templates")
+        for resource in bundled.iterdir():
+            if not resource.name.endswith(".xml"):
+                continue
+            name = resource.name.removesuffix(".xml")
+            marker = self.templates_dir / f".{name}.bundled"
+            if marker.exists():
+                continue
+            xml_path = self.templates_dir / resource.name
+            metadata_path = self.templates_dir / f"{name}.json"
+            if not xml_path.exists() and not metadata_path.exists():
+                metadata = bundled.joinpath(f"{name}.json")
+                # Exclusive creation also protects files created during startup.
+                with xml_path.open("x", encoding="utf-8") as target:
+                    target.write(resource.read_text(encoding="utf-8"))
+                if metadata.is_file():
+                    with metadata_path.open("x", encoding="utf-8") as target:
+                        target.write(metadata.read_text(encoding="utf-8"))
+            marker.touch(exist_ok=True)
 
     def _sanitize_name(self, name: str) -> str:
         """Sanitize template name for filesystem."""
@@ -311,3 +338,4 @@ class TemplateService:
 
 # Global instance
 template_service = TemplateService()
+template_service.install_bundled_templates()

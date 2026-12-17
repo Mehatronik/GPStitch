@@ -257,6 +257,18 @@ class WidgetRegistry:
             + _common_text_props(),
         )
 
+        # ELAPSED TIME
+        self._metadata["elapsed_time"] = WidgetMetadata(
+            type="elapsed_time",
+            name="Time Elapsed",
+            description="Time since video start (HH:MM:SS), including stops",
+            category=WidgetCategory.TEXT,
+            icon="T",
+            default_width=160,
+            default_height=30,
+            properties=_common_position_props() + _common_text_props(),
+        )
+
         # DATETIME
         self._metadata["datetime"] = WidgetMetadata(
             type="datetime",
